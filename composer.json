@@ -1,6 +1,6 @@
 {
-    "name": "amayas/google-analytics-bundle",
-    "description": "Bundle Symfony qui publie des événements dans RabbitMQ, puis les envoie à Google Analytics 4",
+    "name": "remaki/google-analytics-bundle",
+    "description": "Symfony bundle that publishes events to RabbitMQ, then sends them to Google Analytics 4",
     "type": "symfony-bundle",
     "license": "MIT",
     "require": {
@@ -26,16 +26,16 @@
         "symfony/yaml": "^8.2"
     },
     "autoload": {
-        "psr-4": { "Amayas\\GoogleAnalyticsBundle\\": "src/" }
+        "psr-4": { "Remaki\\GoogleAnalyticsBundle\\": "src/" }
     },
     "autoload-dev": {
-        "psr-4": { "Amayas\\GoogleAnalyticsBundle\\Tests\\": "tests/" }
+        "psr-4": { "Remaki\\GoogleAnalyticsBundle\\Tests\\": "tests/" }
     },
     "scripts": {
-        "etape-1": "phpunit --group etape-1",
-        "etape-2": "phpunit --group etape-2",
-        "etape-3": "phpunit --group etape-3",
-        "etape-4": "phpunit --group etape-4",
+        "step-1": "phpunit --group step-1",
+        "step-2": "phpunit --group step-2",
+        "step-3": "phpunit --group step-3",
+        "step-4": "phpunit --group step-4",
         "structure": "phpunit --group structure",
         "rabbitmq": "phpunit --group rabbitmq",
         "test": "phpunit"

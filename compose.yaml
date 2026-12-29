@@ -12,8 +12,8 @@ services:
     rabbitmq:
         image: rabbitmq:4-management
         ports:
-            - "127.0.0.1:5672:5672"   # AMQP, pour une application lancée hors de Docker
-            - "127.0.0.1:15672:15672" # interface web : http://localhost:15672 (guest / guest)
+            - "127.0.0.1:5672:5672"   # AMQP, for an application running outside Docker
+            - "127.0.0.1:15672:15672" # web UI: http://localhost:15672 (guest / guest)
         healthcheck:
             test: rabbitmq-diagnostics -q check_port_connectivity
             interval: 5s

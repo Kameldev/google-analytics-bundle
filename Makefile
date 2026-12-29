@@ -2,33 +2,33 @@
 RUN = docker compose run --rm php
 
 .PHONY: help
-help: ## Affiche cette aide
+help: ## Show this help
 	@grep -hE '^[a-z%-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "%-12s %s\n", $$1, $$2}'
 
 .PHONY: install
-install: ## Construit l'image et installe les dépendances
+install: ## Build the image and install dependencies
 	docker compose build
 	$(RUN) composer install
 
 .PHONY: test
-test: ## Lance tous les tests
+test: ## Run all tests
 	$(RUN) composer test
 
 .PHONY: structure
-structure: ## Vérifie la configuration et les services
+structure: ## Check the configuration and services
 	$(RUN) composer structure
 
-etape-%: ## Lance les tests d'une étape, par exemple : make etape-1
+step-%: ## Run the tests of one step, e.g. make step-1
 	$(RUN) composer $@
 
 .PHONY: rabbitmq
-rabbitmq: ## Lance les tests avec un vrai RabbitMQ
+rabbitmq: ## Run the tests against a real RabbitMQ
 	$(RUN) composer rabbitmq
 
 .PHONY: sh
-sh: ## Ouvre un terminal dans le conteneur PHP
+sh: ## Open a shell in the PHP container
 	$(RUN) bash
 
 .PHONY: stop
-stop: ## Arrête les conteneurs
+stop: ## Stop the containers
 	docker compose down
